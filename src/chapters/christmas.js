@@ -107,11 +107,16 @@ export function mountChristmasChapter(container, chapter, onBack) {
     snowflakes = [];
     sparkles = [];
 
+    const headEl = container.querySelector('.xmas__head');
+    const giftEl = container.querySelector('.xmas__giftWrap');
+    const headBottom = headEl ? headEl.getBoundingClientRect().bottom : 170;
+    const giftTop = giftEl ? giftEl.getBoundingClientRect().top : H - 170;
+
     treeCx = W * 0.5;
-    treeTopY = Math.max(135, H * 0.24);
-    treeBottomY = Math.min(H * 0.68, H - 205);
-    const treeH = Math.max(150, treeBottomY - treeTopY);
-    const maxHalfW = Math.min(W * 0.36, treeH * 0.58);
+    treeTopY = Math.max(headBottom + 36, H * 0.27);
+    treeBottomY = Math.max(treeTopY + 110, Math.min(giftTop - 42, H * 0.65, H - 205));
+    const treeH = Math.max(110, treeBottomY - treeTopY);
+    const maxHalfW = Math.min(W * 0.36, treeH * 0.62);
 
     // Build rows of heart ornaments forming a Christmas tree silhouette
     const rows = 9;
